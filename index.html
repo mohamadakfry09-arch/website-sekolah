@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Teknologi dan Kejuruan - Unggul dan Berkarakter</title>
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Font Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Styling dasar navbar */
+        .sticky-nav {
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease-in-out; /* Transisi untuk perubahan style saat scroll */
+        }
+        /* New styling for when the navbar is scrolled (Dynamic/Interactive) */
+        .scrolled-nav {
+            background-color: rgba(255, 255, 255, 0.95); /* Sedikit transparan */
+            backdrop-filter: blur(8px); /* Efek blur */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Mobile menu transition for smoother appearance (Dynamic/Responsive) */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px; /* Cukup tinggi untuk menampung menu */
+            opacity: 1;
+        }
+        
+        /* Layout Padding */
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        /* Aspek rasio untuk video */
+        .aspect-w-16 { --tw-aspect-w: 16; }
+        .aspect-h-9 { --tw-aspect-h: 9; }
+        .aspect-w-16\/9 { padding-bottom: calc(var(--tw-aspect-h) / var(--tw-aspect-w) * 100%); }
+
+    </style>
+    <!-- Konfigurasi Tailwind untuk warna kustom (misalnya, warna sekolah) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e3a8a', // Dark Blue (Warna utama sekolah)
+                        'secondary-yellow': '#fcd34d', // Amber/Yellow (Aksen)
+                        'accent-green': '#10b981', // Emerald Green (Aksen lain)
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 1. Navbar (Fixed/Sticky) -->
+    <nav id="navbar" class="sticky-nav bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo Sekolah -->
+                <a href="#hero" class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-primary-blue">SMK UNGGUL KUNINGAN</span>
+                    <span class="text-secondary-yellow ml-2 text-sm font-semibold hidden sm:inline">Unggul & Berkarakter</span>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8">
+                    <a href="#berita" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Berita</a>
+                    <a href="#sejarah" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Sejarah</a>
+                    <a href="#akademik" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Akademik</a>
+                    <a href="#staff" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">SDM & Sarana</a>
+                    <a href="#prestasi" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Prestasi</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Galeri</a>
+                    <a href="#artikel" class="text-gray-600 hover:text-primary-blue px-3 py-2 rounded-md text-sm font-medium transition duration-150">Artikel</a>
+                </div>
+
+                <!-- Tombol PPDB Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="#ppdb" class="bg-accent-green text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-600 transition duration-300 shadow-md hover:shadow-lg">
+                        PPDB Online
+                    </a>
+                </div>
+
+                <!-- Tombol Mobile Menu -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-primary-blue hover:bg-gray-100 focus:outline-none transition duration-150" aria-label="Toggle menu">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Tersembunyi secara default, menggunakan kelas 'hidden' dan 'open') -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-50 border-t border-gray-200">
+                <a href="#berita" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Berita</a>
+                <a href="#sejarah" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Sejarah</a>
+                <a href="#akademik" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Akademik</a>
+                <a href="#staff" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">SDM & Sarana</a>
+                <a href="#prestasi" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Prestasi</a>
+                <a href="#galeri" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Galeri</a>
+                <a href="#artikel" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Artikel</a>
+                <a href="#ppdb" class="block w-full text-center bg-primary-blue text-white px-4 py-2 rounded-md text-base font-medium hover:bg-blue-800 mt-2">PPDB Online</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section (Diubah menjadi satu kolom, fokus pada teks promosi) -->
+    <section id="hero" class="bg-primary-blue text-white section-padding relative overflow-hidden flex items-center justify-center min-h-[40vh] md:min-h-[50vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Konten Teks Hero (Sentral) -->
+            <div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">
+                    SELAMAT DATANG DI SMK UNGGUL KUNINGAN
+                </h1>
+                <p class="text-lg sm:text-xl font-light mb-8 max-w-3xl mx-auto">
+                    Pusat Pendidikan Vokasi Unggulan Pertama di Kuningan. Mencetak generasi siap kerja, kompeten, dan berkarakter.
+                </p>
+                <a href="#berita" class="inline-block bg-secondary-yellow text-primary-blue font-bold py-3 px-8 rounded-full text-lg hover:bg-yellow-400 transition duration-300 shadow-xl transform hover:scale-105">
+                    Lihat Berita Terbaru &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Berita Terkini (New Section) -->
+    <section id="berita" class="section-padding bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Berita Terkini Sekolah</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Berita 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x350/1e3a8a/ffffff?text=Penandatanganan+MoU" alt="Penandatanganan MoU Industri" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-accent-green text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Kerja Sama</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 hover:text-primary-blue transition duration-150 cursor-pointer">MoU Kemitraan dengan 5 Perusahaan Otomotif Terbesar</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">SMK Unggul Kuningan resmi bekerja sama dengan lima perusahaan otomotif terkemuka untuk program magang dan penyerapan lulusan.</p>
+                        <p class="text-xs text-gray-400 mt-3">20 November 2024</p>
+                    </div>
+                </div>
+                <!-- Berita 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x350/fcd34d/1e3a8a?text=Kegiatan+Siswa+RPL" alt="Kegiatan Siswa RPL" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-primary-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Akademik</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 hover:text-primary-blue transition duration-150 cursor-pointer">Siswa RPL Juara Hackathon Tingkat Provinsi</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">Tim siswa Rekayasa Perangkat Lunak berhasil meraih juara 1 dalam kompetisi pengembangan aplikasi berbasis IoT.</p>
+                        <p class="text-xs text-gray-400 mt-3">15 November 2024</p>
+                    </div>
+                </div>
+                <!-- Berita 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x350/10b981/ffffff?text=Pameran+Karya" alt="Pameran Karya Siswa" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-secondary-yellow text-primary-blue text-xs font-semibold px-3 py-1 rounded-full mb-2">Kegiatan</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 hover:text-primary-blue transition duration-150 cursor-pointer">Gelar Karya Proyek Penguatan Profil Pelajar Pancasila</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">Ratusan karya inovatif dari seluruh program keahlian dipamerkan dalam acara tahunan P5.</p>
+                        <p class="text-xs text-gray-400 mt-3">10 November 2024</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#artikel" class="inline-flex items-center text-primary-blue font-semibold hover:text-blue-700 transition duration-150">
+                    Lihat Semua Berita & Artikel 
+                    <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Visi & Misi (Termasuk dalam Sejarah) - Pindah ke bawah Berita -->
+    <section id="visimisi" class="bg-white section-padding">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <!-- Visi -->
+                <div class="bg-primary-blue text-white p-8 rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300">
+                    <h2 class="text-3xl font-bold mb-4 border-b-2 border-secondary-yellow pb-2">Visi Sekolah</h2>
+                    <p class="text-lg italic leading-relaxed">
+                        "Menjadi Sekolah Kejuruan Unggulan yang Menghasilkan Tenaga Kerja Kompeten, Mandiri, Berwawasan Global, dan Berdasarkan Nilai-nilai Pancasila."
+                    </p>
+                </div>
+
+                <!-- Misi -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300">
+                    <h2 class="text-3xl font-bold mb-4 border-b-2 border-primary-blue pb-2 text-primary-blue">Misi Sekolah</h2>
+                    <ul class="space-y-3 list-disc list-inside text-gray-700">
+                        <li>Mengembangkan kurikulum berbasis industri dan berstandar nasional.</li>
+                        <li>Menciptakan lingkungan belajar yang inovatif dan berkarakter.</li>
+                        <li>Melaksanakan sertifikasi kompetensi untuk setiap lulusan.</li>
+                        <li>Membangun kemitraan yang kuat dengan Dunia Usaha dan Dunia Industri (DUDI).</li>
+                        <li>Membentuk peserta didik yang religius, disiplin, dan profesional.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Sejarah Singkat -->
+    <section id="sejarah" class="section-padding bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Sejarah Singkat Sekolah</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <p class="text-lg text-gray-700 leading-relaxed mb-4 font-semibold">
+                    SMK Unggul Kuningan didirikan pada tahun 1979 dan merupakan Sekolah Menengah Kejuruan (SMK) Swasta Pertama di Kabupaten Kuningan.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Saat awal didirikan, sekolah ini masih dikenal dengan nama **STM (Sekolah Teknik Menengah)**. Dengan visi yang kuat, sekolah ini memulai operasionalnya dengan luas lahan yang cukup besar, sekitar **20.000 m²**.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Seiring berjalannya waktu dan meningkatnya animo masyarakat terhadap pendidikan vokasi berkualitas, SMK Unggul Kuningan terus mengalami pertumbuhan pesat. Saat ini, sekolah kami telah mendidik sekitar **2.237 siswa** yang tersebar di berbagai program keahlian.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Hingga saat ini, kami telah meluluskan **lebih dari 11.000 alumni**. Para alumni tersebut telah berhasil meniti karir di berbagai sektor industri, melanjutkan studi ke perguruan tinggi, atau menjadi wirausahawan yang sukses.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed italic border-l-4 border-secondary-yellow pl-4 pt-2 pb-2">
+                    "Lebih dari empat dekade, kami berkomitmen untuk pendidikan berkualitas dan relevan bagi generasi Kuningan dan Indonesia."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Program Keahlian (Akademik) & Kompetensi Keahlian -->
+    <section id="akademik" class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Program Keahlian Unggulan</h2>
+                <p class="text-xl text-gray-600 mb-10">Pilihan karir masa depan Anda dimulai di sini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Data Program Keahlian -->
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-primary-blue">
+                    <div class="text-3xl text-primary-blue mb-3">🛠️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Teknik Kendaraan Ringan (TKR)</h3>
+                    <p class="text-gray-600 text-sm">Fokus pada perawatan dan perbaikan mobil modern dengan teknologi injeksi dan hybrid.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-primary-blue">
+                    <div class="text-3xl text-primary-blue mb-3">🏍️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Teknik Bisnis Sepeda Motor (TBSM)</h3>
+                    <p class="text-gray-600 text-sm">Mempelajari perbaikan motor, manajemen bengkel, hingga bisnis suku cadang.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-primary-blue">
+                    <div class="text-3xl text-primary-blue mb-3">💻</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Teknik Komputer dan Jaringan (TKJ)</h3>
+                    <p class="text-gray-600 text-sm">Ahli dalam instalasi, konfigurasi jaringan komputer, dan keamanan siber.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-primary-blue">
+                    <div class="text-3xl text-primary-blue mb-3">💾</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Rekayasa Perangkat Lunak (RPL)</h3>
+                    <p class="text-gray-600 text-sm">Mengembangkan aplikasi, website, dan sistem informasi berbasis coding.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-accent-green">
+                    <div class="text-3xl text-accent-green mb-3">💰</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Layanan Perbankan</h3>
+                    <p class="text-gray-600 text-sm">Kompetensi dalam operasional bank, akuntansi, dan pelayanan nasabah.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-accent-green">
+                    <div class="text-3xl text-accent-green mb-3">🤖</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Teknik Ototronik (TO)</h3>
+                    <p class="text-gray-600 text-sm">Integrasi mekanik dan elektronik pada kendaraan, spesialisasi sistem kelistrikan mobil.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-accent-green">
+                    <div class="text-3xl text-accent-green mb-3">🛒</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Bisnis Daring dan Pemasaran (BDPM)</h3>
+                    <p class="text-gray-600 text-sm">Strategi pemasaran digital, e-commerce, dan manajemen toko online.</p>
+                </div>
+                <div class="program-card bg-gray-100 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-accent-green">
+                    <div class="text-3xl text-accent-green mb-3">🔌</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Teknik Elektronika Industri (TEI)</h3>
+                    <p class="text-gray-600 text-sm">Menguasai instalasi, perawatan, dan perbaikan sistem kontrol berbasis PLC dan mikrokontroler.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Struktur Organisasi & Staf Tenaga Pendidik (SDM & Sarana) -->
+    <section id="staff" class="section-padding bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Sumber Daya Manusia & Sarana</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+
+            <!-- Struktur Organisasi -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6 text-center">Struktur Organisasi</h3>
+                <div class="flex justify-center">
+                    <!-- Placeholder untuk Diagram Struktur Organisasi -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 w-full md:w-3/4 text-center">
+                        <p class="text-xl font-bold text-primary-blue mb-4">KEPALA SEKOLAH</p>
+                        <div class="flex justify-center mb-6">
+                            <div class="h-8 w-px bg-gray-300"></div>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-800 mb-4">Wakil Kepala Sekolah</p>
+
+                        <div class="flex justify-center space-x-4 md:space-x-8 text-sm">
+                            <div class="p-3 bg-gray-100 rounded-lg shadow-sm w-1/3 border-t-2 border-accent-green">
+                                <p class="font-semibold text-gray-800">Bid. Kurikulum</p>
+                            </div>
+                            <div class="p-3 bg-gray-100 rounded-lg shadow-sm w-1/3 border-t-2 border-accent-green">
+                                <p class="font-semibold text-gray-800">Bid. Kesiswaan</p>
+                            </div>
+                            <div class="p-3 bg-gray-100 rounded-lg shadow-sm w-1/3 border-t-2 border-accent-green">
+                                <p class="font-semibold text-gray-800">Bid. Sarana & Prasarana</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 text-sm">
+                            <p class="font-bold text-primary-blue mb-2">Dibawah Bidang Kurikulum:</p>
+                            <p class="text-gray-700">Ketua Kompetensi Keahlian (TKR, TBSM, TKJ, RPL, LP, TO, BDPM, TEI)</p>
+                        </div>
+                        <p class="mt-6 text-gray-600 italic">Struktur ini memastikan alur koordinasi yang efektif di SMK Unggul Kuningan.</p>
+                    </div>
+                </div>
+                <!-- Image Tag for Diagram Visualization -->
+                
+            </div>
+
+            <!-- Staf Tenaga Pendidik (Daftar Pimpinan dan Ka. Komp. Keahlian) -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6 text-center">Pimpinan & Kepala Kompetensi Keahlian</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    
+                    <!-- Kepala Sekolah -->
+                    <div class="bg-primary-blue text-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=KEPALA+SEKOLAH" alt="Foto Kepala Sekolah" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg">Dea Ariana Vamitrianto, SE., M.Si</p>
+                            <p class="text-sm text-secondary-yellow">KEPALA SEKOLAH</p>
+                        </div>
+                    </div>
+
+                    <!-- Ka. Komp. Keahlian TKRO -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/fcd34d/1e3a8a?text=Ka.+TKR" alt="Foto Ka. Komp. Keahlian TKR" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Ade Hidayat, ST</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian TKR</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ka. Komp. Keahlian TBSM -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/10b981/ffffff?text=Ka.+TBSM" alt="Foto Ka. Komp. Keahlian TBSM" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Ero Sutara, ST</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian TBSM</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ka. Komp. Keahlian TKJ -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/9ca3af/ffffff?text=Ka.+TKJ" alt="Foto Ka. Komp. Keahlian TKJ" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Dian Sudiana, S.Kom</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian TKJ</p>
+                        </div>
+                    </div>
+
+                    <!-- Ka. Komp. Keahlian RPL -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=Ka.+RPL" alt="Foto Ka. Komp. Keahlian RPL" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Nurhidayat, S.Kom</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian RPL</p>
+                        </div>
+                    </div>
+
+                    <!-- Ka. Komp. Keahlian PERBANKAN -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/fcd34d/1e3a8a?text=Ka.+PERBANKAN" alt="Foto Ka. Komp. Keahlian Perbankan" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Arie Rinaldi, S.Pd</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian PERBANKAN</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ka. Komp. Keahlian T. OTOTRONIK -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/10b981/ffffff?text=Ka.+OTOTRONIK" alt="Foto Ka. Komp. Keahlian Ototronik" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Arief Harydiana, ST</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian T. OTOTRONIK</p>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder untuk melengkapi baris grid (misal: BDPM) -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/9ca3af/ffffff?text=Ka.+BDPM" alt="Foto Ka. Komp. Keahlian BDPM" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Ibu Dewi Saraswati, SE</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian BDPM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris baru untuk yang tidak masuk di grid 4x4, misalnya TEI -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
+                    <!-- Placeholder untuk melengkapi baris grid (misal: TEI) -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=Ka.+TEI" alt="Foto Ka. Komp. Keahlian TEI" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <p class="font-bold text-lg text-primary-blue">Bpk. Budi Santoso, MT</p>
+                            <p class="text-sm text-gray-600">Ka. Komp. Keahlian TEI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sarana dan Prasarana (Konten tidak berubah) -->
+            <div id="sarana" class="mt-16">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6 text-center">Sarana dan Prasarana</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-secondary-yellow">
+                        <div class="text-5xl mb-3 text-secondary-yellow">🏛️</div>
+                        <h4 class="text-xl font-semibold mb-2">Gedung Modern</h4>
+                        <p class="text-gray-600">Ruang kelas ber-AC dan dilengkapi multimedia.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-secondary-yellow">
+                        <div class="text-5xl mb-3 text-secondary-yellow">🔬</div>
+                        <h4 class="text-xl font-semibold mb-2">Laboratorium Terpadu</h4>
+                        <p class="text-gray-600">Lab Komputer, RPL, Bahasa, dan Lab Otomotif standar industri.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-secondary-yellow">
+                        <div class="text-5xl mb-3 text-secondary-yellow">📚</div>
+                        <h4 class="text-xl font-semibold mb-2">Perpustakaan Digital</h4>
+                        <p class="text-gray-600">Akses ke ribuan e-book dan jurnal pendidikan.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. Prestasi Sekolah -->
+    <section id="prestasi" class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Prestasi Sekolah Kami</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Prestasi 1 -->
+                <div class="bg-primary-blue text-white p-6 rounded-xl shadow-lg border border-primary-blue">
+                    <p class="text-5xl mb-4">🥇</p>
+                    <h3 class="text-2xl font-bold mb-2">Juara 1 LKS Nasional</h3>
+                    <p class="text-sm">Lomba Kompetensi Siswa Bidang Web Technology (RPL) Tahun 2023.</p>
+                </div>
+                <!-- Prestasi 2 -->
+                <div class="bg-secondary-yellow text-primary-blue p-6 rounded-xl shadow-lg border border-secondary-yellow">
+                    <p class="text-5xl mb-4">🏆</p>
+                    <h3 class="text-2xl font-bold mb-2">SMK Pusat Keunggulan</h3>
+                    <p class="text-sm">Diakui sebagai SMK Pusat Keunggulan Bidang Otomotif oleh Kemendikbudristek.</p>
+                </div>
+                <!-- Prestasi 3 -->
+                <div class="bg-accent-green text-white p-6 rounded-xl shadow-lg border border-accent-green">
+                    <p class="text-5xl mb-4">🥈</p>
+                    <h3 class="text-2xl font-bold mb-2">Juara 2 Teknisi Honda</h3>
+                    <p class="text-sm">Ajang Kompetisi Teknisi Sepeda Motor Tingkat Provinsi Tahun 2022.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Galeri (Photo & Video) -->
+    <section id="galeri" class="section-padding bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Galeri Sekolah</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+
+            <!-- Galeri Foto -->
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 border-l-4 border-primary-blue pl-4">Galeri Foto Fasilitas</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+                
+                <!-- GOR - Fasilitas -->
+                <div class="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://novita922.wordpress.com/wp-content/uploads/2022/12/whatsapp-image-2022-12-15-at-13.16.29-1.jpeg?w=720" onerror="this.onerror=null;this.src='https://placehold.co/400x300/10b981/ffffff?text=FOTO+GOR';" alt="Gedung Olahraga (GOR) Sekolah" class="w-full h-40 object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-3 transition duration-300 group-hover:bg-opacity-20">
+                        <p class="text-sm font-semibold text-white">Gedung Olahraga</p>
+                    </div>
+                </div>
+
+                <!-- Kolam Renang - Fasilitas -->
+                <div class="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW1AlrKC295UtXPZ7SejlJWxLIUnEKvPg5kQ&s" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1e3a8a/ffffff?text=FOTO+KOLAM';" alt="Kolam Renang Sekolah" class="w-full h-40 object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-3 transition duration-300 group-hover:bg-opacity-20">
+                        <p class="text-sm font-semibold text-white">Kolam Renang</p>
+                    </div>
+                </div>
+
+                <!-- Lab TKR -->
+                <div class="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://smkpertiwikng.sch.id/wp-content/uploads/2022/12/DSCF6266-E-1024x683.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fcd34d/1e3a8a?text=FOTO+LAB+TKR';" alt="Lab TKR" class="w-full h-40 object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-3 transition duration-300 group-hover:bg-opacity-20">
+                        <p class="text-sm font-semibold text-white">Lab Teknik Kendaraan Ringan</p>
+                    </div>
+                </div>
+                
+                <!-- Lab RPL -->
+                <div class="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUvYkUV2vx16F1cdag4jike-ncyWKxL3BM3g&s" onerror="this.onerror=null;this.src='https://placehold.co/400x300/9ca3af/ffffff?text=FOTO+LAB+RPL';" alt="Laboratorium RPL" class="w-full h-40 object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-3 transition duration-300 group-hover:bg-opacity-20">
+                        <p class="text-sm font-semibold text-white">Lab RPL</p>
+                    </div>
+                </div>
+
+                <!-- LAB PERBANKAN (BARU) -->
+                <div class="relative group overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://i.ytimg.com/vi/Lqo17uXbPhw/hqdefault.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/34d399/1e3a8a?text=FOTO+LAB+PERBANKAN';" alt="Laboratorium Layanan Perbankan" class="w-full h-40 object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-3 transition duration-300 group-hover:bg-opacity-20">
+                        <p class="text-sm font-semibold text-white">Lab Layanan Perbankan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeri Video -->
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 border-l-4 border-primary-blue pl-4">Galeri Video</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Video 1 (Video Lama/Placeholder) -->
+                <div class="aspect-w-16 aspect-h-9 bg-gray-300 rounded-lg overflow-hidden shadow-xl aspect-w-16/9">
+                    <!-- Menggunakan tautan video RupAQPwpaCI2qzCbYIsun_IZp_sn6TMMogJJZoW880INDAyiotzmwUrw -->
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/RupAQPwpaCI2qzCbYIsun_IZp_sn6TMMogJJZoW880INDAyiotzmwUrw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <!-- Video 2 (Menggunakan URL yang baru dari user) -->
+                <div class="aspect-w-16 aspect-h-9 bg-gray-300 rounded-lg overflow-hidden shadow-xl aspect-w-16/9">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/q0SLpQgbfAk?si=uEkKW_mg_bgyfHtd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Artikel / Jurnal -->
+    <section id="artikel" class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Artikel & Jurnal Sekolah</h2>
+                <div class="h-1 w-20 bg-secondary-yellow mx-auto mb-10 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Artikel 1 -->
+                <div class="bg-gray-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Artikel+RPL" alt="Thumbnail Artikel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-primary-blue text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Jurnal RPL</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Penerapan Machine Learning dalam Otomasi Industri</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">Penelitian siswa RPL mengenai implementasi algoritma pembelajaran mesin untuk meningkatkan efisiensi lini produksi.</p>
+                        <a href="#" class="text-primary-blue font-semibold text-sm mt-3 inline-block hover:underline">Baca Selengkapnya &rarr;</a>
+                    </div>
+                </div>
+                <!-- Artikel 2 -->
+                <div class="bg-gray-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x400/fcd34d/1e3a8a?text=Artikel+TKR" alt="Thumbnail Artikel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-secondary-yellow text-primary-blue text-xs font-semibold px-3 py-1 rounded-full mb-2">Teknologi Otomotif</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Mengenal Lebih Dekat Teknologi Mobil Listrik</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">Ulasan mendalam dari guru TKR tentang sistem baterai dan motor listrik yang menjadi masa depan transportasi.</p>
+                        <a href="#" class="text-primary-blue font-semibold text-sm mt-3 inline-block hover:underline">Baca Selengkapnya &rarr;</a>
+                    </div>
+                </div>
+                <!-- Artikel 3 -->
+                <div class="bg-gray-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Artikel+Bisnis" alt="Thumbnail Artikel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="inline-block bg-accent-green text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Ekonomi Digital</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Tips Sukses Membangun Brand di Media Sosial</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3">Panduan praktis bagi siswa BDPM untuk memanfaatkan platform digital dalam strategi pemasaran.</p>
+                        <a href="#" class="text-primary-blue font-semibold text-sm mt-3 inline-block hover:underline">Baca Selengkapnya &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. PPDB Online -->
+    <section id="ppdb" class="section-padding bg-primary-blue text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold mb-4">Pendaftaran Peserta Didik Baru (PPDB)</h2>
+            <p class="text-xl font-light mb-8">Saatnya bergabung dengan SMK Unggul Kuningan dan raih masa depan gemilang!</p>
+
+            <!-- Formulir Sederhana PPDB -->
+            <form class="bg-white p-8 rounded-xl shadow-2xl text-gray-800">
+                <div class="mb-4">
+                    <input type="text" placeholder="Nama Lengkap Calon Siswa" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                </div>
+                <div class="mb-4">
+                    <input type="email" placeholder="Email Aktif" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                </div>
+                <div class="mb-6">
+                    <select required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                        <option value="">Pilih Program Keahlian Minat</option>
+                        <option value="TKR">Teknik Kendaraan Ringan</option>
+                        <option value="TBSM">Teknik Bisnis Sepeda Motor</option>
+                        <option value="TKJ">Teknik Komputer dan Jaringan</option>
+                        <option value="RPL">Rekayasa Perangkat Lunak</option>
+                        <option value="LP">Layanan Perbankan</option>
+                        <option value="TO">Teknik Ototronik</option>
+                        <option value="BDPM">Bisnis Daring dan Pemasaran</option>
+                        <option value="TEI">Teknik Elektronika Industri</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-accent-green text-white font-bold py-3 px-4 rounded-lg hover:bg-green-600 transition duration-300 transform hover:scale-[1.01] shadow-lg">
+                    Daftar Sekarang
+                </button>
+                <p class="text-sm mt-4 text-gray-600">Anda akan diarahkan ke halaman detail pendaftaran setelah mengisi formulir ini.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-secondary-yellow">SMK UNGGUL KUNINGAN</h3>
+                    <!-- Alamat diperbarui -->
+                    <p class="text-sm text-gray-400">Jl. Siliwangi No.26A Kasturi Cirendang Kuningan</p>
+                    <p class="text-sm text-gray-400 mt-2">Telp: (021) 1234567 | Email: info@smkunggulkuningan.sch.id</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Tautan Cepat</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#visimisi" class="hover:text-secondary-yellow transition duration-150">Visi & Misi</a></li>
+                        <li><a href="#akademik" class="hover:text-secondary-yellow transition duration-150">Program Keahlian</a></li>
+                        <li><a href="#prestasi" class="hover:text-secondary-yellow transition duration-150">Prestasi</a></li>
+                        <li><a href="#ppdb" class="hover:text-secondary-yellow transition duration-150">PPDB Online</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- Subjudul Bidang Keahlian diperbarui -->
+                    <h3 class="text-lg font-semibold mb-3">School of Technology and Business</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Teknik Otomotif</li>
+                        <li>Teknologi Informasi</li>
+                        <li>Bisnis & Manajemen</li>
+                        <li>Teknik Elektronika</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Sosial Media</h3>
+                    <div class="flex space-x-4 text-2xl">
+                        <!-- Placeholder Icons -->
+                        <a href="#" class="hover:text-secondary-yellow transition duration-150">📘</a>
+                        <a href="#" class="hover:text-secondary-yellow transition duration-150">📸</a>
+                        <a href="#" class="hover:text-secondary-yellow transition duration-150">▶️</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500">
+                &copy; 2024 SMK Unggul Kuningan. Semua Hak Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ambil elemen navbar
+        const navbar = document.getElementById('navbar');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Fungsi untuk mengaktifkan style saat scroll (Dynamic/Interaktif)
+        function handleScroll() {
+            if (window.scrollY > 50) { // Setelah menggulir lebih dari 50px
+                navbar.classList.add('scrolled-nav');
+            } else {
+                navbar.classList.remove('scrolled-nav');
+            }
+        }
+
+        // JavaScript untuk Toggle Mobile Menu (Responsif/Dinamis)
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            // Toggle visibility class
+            mobileMenu.classList.toggle('hidden');
+            
+            // Toggle 'open' class for CSS transition effect
+            // We use setTimeout to allow 'hidden' to be toggled first before applying transition
+            setTimeout(() => {
+                mobileMenu.classList.toggle('open');
+            }, 10); 
+        });
+
+        // JavaScript untuk Efek Scrolling Smooth dan menutup menu setelah klik di mobile
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    // Tutup menu mobile dan hapus class 'open'
+                    if (mobileMenu && mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                        // Gunakan setTimeout untuk menyelesaikan transisi sebelum menyembunyikan
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300); 
+                    }
+
+                    // Lakukan scrolling
+                    const yOffset = -navbar.offsetHeight; // Offset untuk navbar fixed
+                    const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+                    window.scrollTo({
+                        top: y,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Tambahkan event listener saat window dimuat dan saat di-scroll
+        window.onload = function() {
+            handleScroll(); // Check initial position
+            window.addEventListener('scroll', handleScroll);
+        }
+    </script>
+</body>
+</html>
